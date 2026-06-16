@@ -1,0 +1,52 @@
+/* Layout.css */
+@import './theme.css';
+
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-root);
+}
+
+/* ── Overlay (mobile) ── */
+.layout-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 40;
+  animation: fadeIn 0.18s ease;
+}
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+/* Right column */
+.layout-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layout-main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-root);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Allow non-chat pages to scroll normally */
+.layout-main > *:not(.chatroom-shell) {
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  .layout-overlay { display: block; }
+  .layout.sidebar-open .layout-overlay { display: block; }
+}

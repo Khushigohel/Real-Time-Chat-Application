@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="msg">
+<button onclick="sendMessage()">Send</button>
+
+<ul id="chat"></ul>
+
+<script>
+const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgxMDY1NzgxLCJpYXQiOjE3ODEwNjU0ODEsImp0aSI6ImZhZmQxNGE1ZmJiYTRkNGM5ZTAwZDFhMGJiNWFhMTE1IiwidXNlcl9pZCI6ImQ3YmM3YmY5LTFjZDktNDRmYS05YzZiLTAzMzI4MjEwMmI2OCJ9.QiVjRhMeIL3repOpJ0zmZHDQIiqo2nCJvTweqK2AwM4";
+
+const socket = new WebSocket(
+    `ws://127.0.0.1:8000/ws/chat/c192aa38-4d81-43ff-9725-49397039ecbd/?token=${token}`
+);
+
+socket.onopen = function() {
+    console.log("Connected");
+};
+
+socket.onmessage = function(event){
+
+    const data = JSON.parse(event.data);
+
+    console.log("RECEIVED:", data);
+
+    if(data.type === "typing"){
+
+        console.log(
+            data.user + " is typing..."
+        );
+
+        return;
+    }
+
+    document.getElementById("chat").innerHTML += `
+        <li>
+            <b>${data.sender}</b> :
+            ${data.message}
+        </li>
+    `;
+};
+
+document.getElementById("msg").addEventListener(
+    "input",
+    function(){
+
+        socket.send(
+            JSON.stringify({
+                type: "typing"
+            })
+        );
+    }
+);
+
+function sendMessage(){
+
+    const msg = document.getElementById("msg").value;
+
+    socket.send(
+        JSON.stringify({
+            message: msg
+        })
+    );
+}
+</script>
+
+</body>
+</html>

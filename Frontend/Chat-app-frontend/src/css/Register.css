@@ -1,0 +1,830 @@
+/* =============================================
+   Register.css — Premium Emerald & Gold Theme
+   Palette: Warm Cream · Deep Emerald · Amber Gold · Sage
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Root Variables ── */
+:root {
+  /* Backgrounds */
+  --bg-page: #f7f6f0;
+  --bg-card: #ffffff;
+  --bg-input: #fafaf7;
+  --bg-input-focus: #f7fbf8;
+
+  /* Accent — Deep Emerald */
+  --accent: #0f7b5e;
+  --accent-dark: #065f46;
+  --accent-mid: #10b981;
+  --accent-light: #d1fae5;
+  --accent-glow: rgba(16, 185, 129, 0.16);
+
+  /* Secondary — Warm Amber / Gold */
+  --gold: #b45309;
+  --gold-mid: #d97706;
+  --gold-light: #fef3c7;
+  --gold-glow: rgba(217, 119, 6, 0.15);
+
+  /* Sage tones */
+  --sage: #6b7c6a;
+  --sage-light: #e8f0e6;
+
+  /* Neutrals — warm toned */
+  --gray-900: #1c1917;
+  --gray-700: #44403c;
+  --gray-500: #78716c;
+  --gray-300: #d6d3d1;
+  --gray-100: #f5f5f4;
+
+  /* Status */
+  --success: #16a34a;
+  --warning: #ca8a04;
+  --danger: #dc2626;
+
+  /* Decorative orb colors */
+  --orb-emerald: rgba(110, 231, 183, 0.22);
+  --orb-gold: rgba(252, 211, 77, 0.28);
+  --orb-sage: rgba(187, 210, 178, 0.32);
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: all 0.22s var(--ease);
+
+  /* Typography */
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ════════════════════════════════════════════
+   PAGE WRAPPER
+════════════════════════════════════════════ */
+.register-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  position: relative;
+  overflow: hidden;
+  padding: 28px 16px;
+
+  /* Warm cream + emerald light gradient */
+  background:
+    radial-gradient(ellipse 65% 50% at 10% 8%, var(--orb-emerald) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 90% 92%, var(--orb-gold) 0%, transparent 62%),
+    radial-gradient(ellipse 45% 40% at 85% 8%, var(--orb-sage) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 15% 90%, rgba(237, 237, 234, 0.14) 0%, transparent 60%),
+    linear-gradient(155deg, #faf9f3 0%, #f7f6f0 45%, #f0f7f2 100%);
+}
+
+/* Floating soft orbs */
+.register-page::before,
+.register-page::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(88px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 15s ease-in-out infinite;
+}
+
+.register-page::before {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(110, 231, 183, 0.18) 0%, transparent 70%);
+  top: -200px;
+  left: -160px;
+}
+
+.register-page::after {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(252, 211, 77, 0.22) 0%, transparent 70%);
+  bottom: -150px;
+  right: -150px;
+  animation-delay: -7.5s;
+}
+
+@keyframes orbFloat {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -40px) scale(1.04);
+  }
+
+  66% {
+    transform: translate(-20px, 25px) scale(0.97);
+  }
+}
+
+/* ════════════════════════════════════════════
+   CARD
+════════════════════════════════════════════ */
+.register-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border: 1px solid rgba(15, 123, 94, 0.10);
+  border-radius: var(--radius-xl);
+  padding: 40px 44px 36px;
+  box-shadow:
+    0 0 0 1px rgba(15, 123, 94, 0.05),
+    0 4px 6px rgba(15, 123, 94, 0.04),
+    0 14px 40px rgba(6, 95, 70, 0.09),
+    0 30px 60px rgba(0, 0, 0, 0.07);
+  animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ════════════════════════════════════════════
+   ICON AREA
+════════════════════════════════════════════ */
+.register-icon-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.register-icon-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #d1fae5 0%, #fef3c7 100%);
+  border: 1.5px solid rgba(15, 123, 94, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 8px;
+  box-shadow:
+    0 4px 18px rgba(16, 185, 129, 0.18),
+    0 1px 4px rgba(15, 123, 94, 0.12);
+  animation: iconPulse 4s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.18), 0 1px 4px rgba(15, 123, 94, 0.12);
+  }
+
+  50% {
+    box-shadow: 0 6px 28px rgba(16, 185, 129, 0.30), 0 2px 8px rgba(217, 119, 6, 0.14);
+  }
+}
+
+.register-icon-ring svg {
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+}
+
+/* Spinning orbit ring */
+.register-icon-dots {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(15, 123, 94, 0.22);
+  animation: spinDots 22s linear infinite;
+}
+
+.register-icon-dots::before,
+.register-icon-dots::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-mid);
+  top: 50%;
+  left: -3.5px;
+  transform: translateY(-50%);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+}
+
+.register-icon-dots::after {
+  left: auto;
+  right: -3.5px;
+  background: var(--gold-mid);
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.55);
+}
+
+@keyframes spinDots {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ════════════════════════════════════════════
+   HEADER TEXT
+════════════════════════════════════════════ */
+.register-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  text-align: center;
+  background: linear-gradient(135deg, #064e3b 0%, #0f7b5e 45%, #b45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.register-subtitle {
+  margin-top: 7px;
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  text-align: center;
+  font-weight: 400;
+}
+
+/* ════════════════════════════════════════════
+   FORM
+════════════════════════════════════════════ */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 0.775rem;
+  font-weight: 700;
+  color: var(--gray-700);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── Input Wrapper ── */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: var(--gray-300);
+  pointer-events: none;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: 11px 13px 11px 42px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  color: var(--gray-900);
+  outline: none;
+  transition: var(--transition);
+}
+
+.field-input::placeholder {
+  color: var(--gray-300);
+}
+
+.field-input:hover:not(:focus):not(.input-error) {
+  border-color: rgba(15, 123, 94, 0.30);
+  background: #f7fbf8;
+}
+
+.field-input:focus {
+  border-color: var(--accent);
+  background: var(--bg-input-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: var(--accent);
+}
+
+.field-input.input-error {
+  border-color: #fca5a5;
+  background: #fff5f5;
+}
+
+.field-input.input-error:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.input-suffix {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-300);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.toggle-btn:hover {
+  color: var(--accent);
+}
+
+.toggle-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.field-input.has-suffix {
+  padding-right: 44px;
+}
+
+/* ── Error Message ── */
+.field-error {
+  font-size: 0.77rem;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  animation: errSlide 0.2s ease;
+}
+
+.field-error svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+@keyframes errSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ════════════════════════════════════════════
+   PASSWORD STRENGTH
+════════════════════════════════════════════ */
+.strength-bar-wrapper {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 5px;
+}
+
+.strength-segment {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--gray-100);
+  transition: background 0.35s ease;
+}
+
+.strength-segment.active-weak {
+  background: var(--danger);
+}
+
+.strength-segment.active-fair {
+  background: var(--warning);
+}
+
+.strength-segment.active-good {
+  background: var(--accent-mid);
+}
+
+.strength-segment.active-strong {
+  background: var(--success);
+}
+
+.strength-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.strength-label.weak {
+  color: var(--danger);
+}
+
+.strength-label.fair {
+  color: var(--warning);
+}
+
+.strength-label.good {
+  color: var(--accent-mid);
+}
+
+.strength-label.strong {
+  color: var(--success);
+}
+
+/* ════════════════════════════════════════════
+   PROFILE UPLOAD
+════════════════════════════════════════════ */
+.upload-area {
+  border: 2px dashed var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--sage-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-area:hover {
+  border-color: var(--accent-mid);
+  background: var(--accent-light);
+}
+
+.upload-preview {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-mid);
+  flex-shrink: 0;
+}
+
+.upload-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px dashed rgba(15, 123, 94, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.upload-placeholder svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+.upload-text-block {
+  flex: 1;
+}
+
+.upload-text-block p {
+  font-size: 0.85rem;
+  color: var(--gray-700);
+  font-weight: 500;
+}
+
+.upload-text-block span {
+  font-size: 0.74rem;
+  color: var(--gray-500);
+}
+
+.upload-input-hidden {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+/* ════════════════════════════════════════════
+   TERMS CHECKBOX
+════════════════════════════════════════════ */
+.terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.custom-checkbox {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--gray-300);
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  margin-top: 1px;
+  position: relative;
+}
+
+.custom-checkbox.checked {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.custom-checkbox.checked::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.custom-checkbox:focus-within {
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.terms-text {
+  font-size: 0.82rem;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+.terms-text a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.terms-text a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+/* ════════════════════════════════════════════
+   REGISTER BUTTON
+════════════════════════════════════════════ */
+.register-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: linear-gradient(135deg, #064e3b 0%, #0f7b5e 50%, #10b981 100%);
+  box-shadow:
+    0 2px 8px rgba(15, 123, 94, 0.30),
+    0 6px 20px rgba(15, 123, 94, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.register-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #022c22 0%, #065f46 50%, #0f7b5e 100%);
+  box-shadow:
+    0 4px 14px rgba(15, 123, 94, 0.40),
+    0 10px 30px rgba(15, 123, 94, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.register-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow:
+    0 1px 4px rgba(15, 123, 94, 0.25),
+    0 3px 8px rgba(15, 123, 94, 0.18);
+}
+
+.register-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Gold accent shimmer on hover */
+.register-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(252, 211, 77, 0.22) 50%, transparent 62%);
+  transform: translateX(-100%);
+}
+
+.register-btn:hover:not(:disabled)::before {
+  animation: shimmer 0.7s ease;
+}
+
+/* regular shimmer layer */
+.register-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.12) 50%, transparent 62%);
+  transform: translateX(-100%);
+}
+
+.register-btn:hover:not(:disabled)::after {
+  animation: shimmer 0.7s ease 0.08s;
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* spinner */
+.btn-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spinner-ring {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ════════════════════════════════════════════
+   DIVIDER & LOGIN LINK
+════════════════════════════════════════════ */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--gray-100);
+}
+
+.divider-text {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+
+.login-link-row {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+.login-link-row a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.login-link-row a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+/* ════════════════════════════════════════════
+   ERROR BANNER
+════════════════════════════════════════════ */
+.form-error-banner {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: errSlide 0.25s ease;
+  font-weight: 500;
+}
+
+.form-error-banner svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════ */
+@media (max-width: 560px) {
+  .register-card {
+    padding: 32px 22px 28px;
+    border-radius: var(--radius-lg);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .register-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .register-card {
+    padding: 26px 16px 22px;
+  }
+
+  .register-title {
+    font-size: 1.22rem;
+  }
+}

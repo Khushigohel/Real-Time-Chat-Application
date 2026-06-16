@@ -1,0 +1,93 @@
+/* NotFound.css — Emerald & Gold theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 10%, rgba(110,231,183,0.20) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 85% 90%, rgba(252,211,77,0.22)  0%, transparent 62%),
+    linear-gradient(155deg, #faf9f3 0%, #f7f6f0 50%, #f0f7f2 100%);
+}
+
+.notfound-card {
+  background: #fff;
+  border: 1px solid rgba(15,123,94,0.10);
+  border-radius: 26px;
+  padding: 56px 48px;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  box-shadow:
+    0 4px 6px rgba(15,123,94,0.04),
+    0 14px 40px rgba(6,95,70,0.09),
+    0 30px 60px rgba(0,0,0,0.06);
+  animation: cardReveal 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.notfound-code {
+  font-size: 6rem;
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1;
+  background: linear-gradient(135deg, #064e3b 0%, #0f7b5e 45%, #b45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.notfound-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1c1917;
+  letter-spacing: -0.4px;
+}
+
+.notfound-sub {
+  font-size: 0.9rem;
+  color: #78716c;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+.notfound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #064e3b 0%, #0f7b5e 50%, #10b981 100%);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  transition: all 0.22s ease;
+  box-shadow: 0 2px 8px rgba(15,123,94,0.30), 0 6px 20px rgba(15,123,94,0.20);
+}
+.notfound-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(15,123,94,0.40), 0 10px 30px rgba(15,123,94,0.28);
+}
+
+@media (max-width: 480px) {
+  .notfound-card { padding: 40px 24px; }
+  .notfound-code { font-size: 4.5rem; }
+  .notfound-title { font-size: 1.25rem; }
+}
